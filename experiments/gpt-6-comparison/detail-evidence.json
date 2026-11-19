@@ -1,0 +1,86 @@
+{
+  "checkedDateKst": "2026-11-18",
+  "evaluator": "Artificial Analysis",
+  "intelligenceIndexVersion": "5.0.1",
+  "reasoningEffort": "max",
+  "scoreUnit": "fraction between 0 and 1, multiply by 100 for percentages",
+  "scoreSource": "Public model profile pages, embedded chart data for the row labeled (Max)",
+  "benchmarks": {
+    "frontierCodeAA20": {
+      "name": "FrontierCode-AA 2.0",
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "sourceField": "frontierCode20",
+      "taskCount": 132,
+      "definition": "Average weighted rubric score for changes to real open-source codebases. Each task runs three times in the Artificial Analysis Stirrup harness. A blocking check failure or a flagged attempt to look up the solution scores zero."
+    },
+    "automationBenchAA": {
+      "name": "AutomationBench-AA",
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "sourceField": "automationBenchPartialScore",
+      "taskCount": 657,
+      "definition": "Average share of each task's objectives completed across simulated SaaS apps, such as Gmail, Slack, and Salesforce. A task with any guardrail violation scores zero. The separate Tasks Completed measure counts only tasks with all objectives met and no guardrail violations."
+    }
+  },
+  "models": [
+    {
+      "model": "GPT-6.2 Astra",
+      "rowLabel": "GPT-6.2 Astra (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "sourceRowId": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+      "scores": {
+        "frontierCodeAA20": 0.453801767676768,
+        "automationBenchAA": 0.7724838304241671
+      }
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "rowLabel": "GPT-6.2 Sol (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "sourceRowId": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+      "scores": {
+        "frontierCodeAA20": 0.443797727272727,
+        "automationBenchAA": 0.7127833267998683
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "rowLabel": "GPT-6 Astra (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-astra",
+      "sourceRowId": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+      "scores": {
+        "frontierCodeAA20": 0.42374797979798,
+        "automationBenchAA": 0.6849174806688876
+      }
+    },
+    {
+      "model": "GPT-6 Sol",
+      "rowLabel": "GPT-6 Sol (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-sol",
+      "sourceRowId": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
+      "scores": {
+        "frontierCodeAA20": 0.355770707070707,
+        "automationBenchAA": 0.6163369295959864
+      }
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "rowLabel": "GPT-6.1 Terra (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "sourceRowId": "b0c462cf-f2d0-4126-9434-28db9502219f",
+      "scores": {
+        "frontierCodeAA20": 0.423200505050505,
+        "automationBenchAA": 0.6016762327257726
+      }
+    },
+    {
+      "model": "GPT-6 Luna",
+      "rowLabel": "GPT-6 Luna (Max)",
+      "source": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "sourceRowId": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+      "scores": {
+        "frontierCodeAA20": 0.251747727272727,
+        "automationBenchAA": 0.5316814034483175
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "checked_date_kst": "2026-11-18",
+  "basis": "our own run on fictional test images",
+  "procedure": "Same PNG per language pair. Isolated Chrome web worker. LSTM_ONLY (OEM 1). SINGLE_BLOCK (PSM 6). No image pre-processing between runs.",
+  "software": {
+    "browser": "chrome.exe 157.0.8103.79",
+    "node": "v24.13.1",
+    "packages": {
+      "tesseract.js": "7.0.0",
+      "tesseract.js-core": "7.0.0",
+      "playwright-core": "1.56.1",
+      "@tesseract.js-data/eng": "1.0.0",
+      "@tesseract.js-data/kor": "1.0.0",
+      "@tesseract.js-data/jpn": "1.0.0"
+    },
+    "page_segmentation": "6 (SINGLE_BLOCK)",
+    "engine": "1 (LSTM_ONLY)",
+    "language_data": {
+      "eng": {
+        "variant": "4.0.0_best_int",
+        "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+      },
+      "kor": {
+        "variant": "4.0.0_best_int",
+        "sha256": "78c21276ab14c9bb734d83be1055d9fe5469a4e7e977c51ad385be5737e61126"
+      },
+      "jpn": {
+        "variant": "4.0.0_best_int",
+        "sha256": "2b63ebfbf1484de4a08ce53b29ef98a1c17658a93cbd38acb665d7d316d0be88"
+      }
+    },
+    "network": "all OCR assets and images served from the same local origin; no third-party OCR service contacted"
+  },
+  "images": [
+    {
+      "file": "aitr-39-receipt-ko.png",
+      "sha256": "50c88f904d6ad6b591c8f9730583a5a23165d90f386948388e4c872828b555e3",
+      "fictional": true,
+      "expected": {
+        "merchant": "바다커피",
+        "date": "2026-11-10",
+        "total_label": "합계",
+        "total_printed": "₩12,500",
+        "currency": "KRW",
+        "amount": 12500
+      },
+      "items_expected": [
+        [
+          "아메리카노",
+          "5,000"
+        ],
+        [
+          "버터 크루아상",
+          "7,500"
+        ]
+      ]
+    },
+    {
+      "file": "aitr-39-receipt-ja.png",
+      "sha256": "5e7787cac3b990123128153c16e1e8a66c7d38e5a5613325a718ea001c11e5f9",
+      "fictional": true,
+      "expected": {
+        "merchant": "さくらマート",
+        "date": "2026-11-10",
+        "total_label": "合計",
+        "total_printed": "¥1,280",
+        "currency": "JPY",
+        "amount": 1280
+      },
+      "items_expected": [
+        [
+          "おにぎり",
+          "380"
+        ],
+        [
+          "お茶",
+          "220"
+        ],
+        [
+          "サンドイッチ",
+          "680"
+        ]
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "image": "aitr-39-receipt-ko.png",
+      "language": "eng",
+      "confidence": 34,
+      "text": "HE C7 of\n\nof IF\n\nSR 2026-11-10\n\nOf 2 Zt 5,000\nHE 3 F0te 7.500\nAl W12,500\nol 83H FMAM ZARELICH\n"
+    },
+    {
+      "image": "aitr-39-receipt-ko.png",
+      "language": "kor",
+      "confidence": 91,
+      "text": "바다커피\n\n구매 영수증\n\n날짜 2026-11-10\n\n아메리카노                                  5000\n버터 크루아상              7,500\n합계                \\12,500\n이용해 주셔서 감사합니다\n"
+    },
+    {
+      "image": "aitr-39-receipt-ja.png",
+      "language": "eng",
+      "confidence": 42,
+      "text": "~\nI< pv—F\nHE EITHER\nH{+ 2026-11-10\nBIE 380\nBF 220\nHRA YF 680\nAt ¥1,280\nCHRHYINES TENET\n"
+    },
+    {
+      "image": "aitr-39-receipt-ja.png",
+      "language": "jpn",
+      "confidence": 91,
+      "text": "に 】\nさく ら マ ー ト\nお 買い 上 げ 明 細\n日 付 2026-11-10\nお に ぎり 380\nお 茶 220\nサン ドイ ッ チ 680\n合計 \\1,280\nご 利用 あり が と う ご ざ いま す\n"
+    }
+  ],
+  "notes": [
+    "Confidence is Tesseract's mean per-word confidence for the run, not an accuracy score.",
+    "With eng on Korean and Japanese receipts the output is mostly garbage (confidence 34 and 42).",
+    "The total's currency glyph was misread in the Japanese run: the printed yen sign came back as a backslash before 1,280.",
+    "Thousands separators are not preserved: 5,000 came back as 5000 in the Korean run.",
+    "Nothing was pre-processed between runs; the same PNG was used for both languages of each pair."
+  ],
+  "limitation": "Two fictional, clean, horizontal, machine-printed images. OCR excerpts may show an amount after misreading currency or merchant text. This run makes no estimate of accuracy across real receipts."
+}
