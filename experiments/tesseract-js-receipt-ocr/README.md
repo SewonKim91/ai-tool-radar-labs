@@ -26,10 +26,10 @@ Both receipts are synthetic documents with invented merchants, dates, and amount
 
 | Image | Language | Confidence | What came out |
 | --- | --- | ---: | --- |
-| `receipt-ko.png` | `eng` | 34 | Unusable: `HE C7 of`, `If IF`, `oI 83H FMAM ZARELICH` |
-| `receipt-ko.png` | `kor` | 91 | All fields present, one number damaged |
-| `receipt-ja.png` | `eng` | 42 | Unusable: `I< pv—F`, `CHRHYINES TENET` |
-| `receipt-ja.png` | `jpn` | 91 | All fields present, currency glyph wrong |
+| `receipt-ko.png` | `eng` | 34 | The merchant name 바다커피 came back as `HE C7 of` |
+| `receipt-ko.png` | `kor` | 91 | The output kept the merchant name and total digits but lost the won sign and the comma in `5,000` |
+| `receipt-ja.png` | `eng` | 42 | Fragments included `I< pv—F` and `CHRHYINES TENET` |
+| `receipt-ja.png` | `jpn` | 91 | The output kept the total digits, inserted spaces in the merchant name, and changed the yen sign to a backslash |
 
 The two useful blocks, exactly as returned (backslashes are literal):
 
@@ -59,15 +59,14 @@ The two useful blocks, exactly as returned (backslashes are literal):
 お 茶 220
 サン ドイ ッ チ 680
 合計 \1,280
-ご 利用 あり が と う ご ざ い ま す
+ご 利用 あり が と う ご ざ いま す
 ```
 
 ### What to take from that
 
-- **Language setting is not a detail.** Extracting the text with `eng` on either receipt produced garbage at confidence 34–42. If your receipts are Korean or Japanese, set the language before you blame the engine.
-- **The right language still returns two things you cannot trust.** The won sign came back as a backslash (`\12,500`), the yen sign as a backslash (`\1,280`), and the thousands separator on `5,000` was dropped. Any code that parses the total must not assume the currency symbol survived, and should not assume a comma is there.
-- **Whitespace is inserted inside Japanese words** (`さく ら マ ー ト`). String matching on merchant names needs whitespace-insensitive comparison.
-- **Everything else held.** Merchant, date, item names, item prices, and the totals label were all readable, and the item prices kept their separators.
+- Check the amount and currency against the image before entering a total. The Korean and Japanese runs both returned a backslash for the currency sign (`\12,500` and `\1,280`).
+- On the Korean receipt, the coffee price lost its thousands separator (`5,000` became `5000`). The croissant price kept its comma (`7,500`).
+- The Japanese merchant name `さくらマート` came back as `さく ら マ ー ト`. Account for these spaces when matching the name to an expense record.
 
 ## Run the demo
 
@@ -79,7 +78,13 @@ python3 -m http.server 8000
 
 Use a local server, not `file://`. Browsers block web workers and cross-origin language-data requests on `file://` URLs, and the demo will fail with a load error instead of an OCR result.
 
-The first run downloads the engine plus the language data for the language you chose (a few megabytes) and then caches it. Pick a language, press **Read receipt**, and the recognized text, mean confidence, and elapsed time appear on the right. You can load a photo of your own; it is read in the page and never uploaded anywhere.
+The demo starts with **Korean + English (kor+eng)**. To try the language settings used in the article, select a sample and its language separately.
+
+1. Select **Korean café**, choose **Korean only (kor)** under **Recognition language**, and press **Read receipt**.
+2. Select **Japanese store**, choose **Japanese only (jpn)**, and press **Read receipt** again.
+3. To compare with the English runs, repeat each sample with **English only (eng)**.
+
+The first run downloads the engine and language data. The demo shows the recognized text, mean confidence, and elapsed time. You can compare your output with the [four recorded runs](results/ocr-runs.json) or choose your own image for the browser to process locally.
 
 ## Limits
 

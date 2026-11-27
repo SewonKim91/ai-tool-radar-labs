@@ -8,7 +8,7 @@ AI Tool Radar publishes hands-on tests of AI tools. Every article goes with a re
 
 | Folder | What is in it | Article |
 | --- | --- | --- |
-| [`experiments/gpt-6-comparison/`](experiments/gpt-6-comparison/) | Six GPT-6 models on the Artificial Analysis Intelligence Index, two sub-benchmarks, API pricing, and estimated response time, as one JSON file and one CSV | [GPT-6 Models Compared: Performance, Speed, and Cost](https://ai.veganmore.net/gpt-6-models-compared-performance-speed-cost/) |
+| [`experiments/gpt-6-comparison/`](experiments/gpt-6-comparison/) | Compare six models by benchmark score, estimated minutes per task, and API price. The [November 21, 2026 CSV](experiments/gpt-6-comparison/data/model-summary-2026-11-21.csv) matches the article tables. The folder also includes the November 18 snapshot. | [GPT-6 Models Compared: Performance, Speed, and Cost](https://ai.veganmore.net/gpt-6-models-compared-performance-speed-cost/) |
 | [`experiments/tesseract-js-receipt-ocr/`](experiments/tesseract-js-receipt-ocr/) | Two fictional receipt images, the four OCR runs on them, and a browser demo you can point at your own photos | [Read Korean and Japanese Receipts in Your Browser with Tesseract.js](https://ai.veganmore.net/tesseract-js-korean-japanese-receipt-ocr/) |
 | [`experiments/trellis-2-image-to-3d/`](experiments/trellis-2-image-to-3d/) | The exported GLB from a TRELLIS.2 run, the input photograph, two rendered views, and a viewer page | [TRELLIS.2 Explained: Turn a Product Photo into a 3D Model](https://ai.veganmore.net/trellis-2-product-photo-3d-model/) |
 
@@ -36,7 +36,7 @@ Each data file says where its numbers came from, because the three kinds are not
 - **Third-party public measurement** — a benchmark we did not run, such as Artificial Analysis. The file records the source URL, the version of the index, and the date we read it.
 - **Official vendor figures** — pricing and model metadata read from the vendor's own documentation, with the URL and the date.
 
-Every file carries a `checked_date` (or `checkedDateKst`). Prices and model lineups move; a number without a date is not worth much.
+The experiment READMEs give the dates for each dataset. Check the snapshot date when comparing prices or estimated response times.
 
 ## How to run the demos
 

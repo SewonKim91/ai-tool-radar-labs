@@ -1,0 +1,7 @@
+model,api_id,intelligence_index_v5_0_1_max,est_response_time_min,usd_per_1m_uncached_input,usd_per_1m_output,frontier_code_aa_2_0,automation_bench_aa
+GPT-6.2 Astra,gpt-6.2-astra,62,14.2,8,40,0.4538,0.7725
+GPT-6.2 Sol,gpt-6.2-sol,57,9.6,2,10,0.4438,0.7128
+GPT-6 Astra,gpt-6-astra,57,21.4,10,50,0.4237,0.6849
+GPT-6 Sol,gpt-6-sol,44,8.0,2,10,0.3558,0.6163
+GPT-6.1 Terra,gpt-6.1-terra,51,16.1,1,5,0.4232,0.6017
+GPT-6 Luna,gpt-6-luna,28,12.4,0.10,0.50,0.2517,0.5317

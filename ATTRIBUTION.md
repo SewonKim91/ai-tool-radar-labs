@@ -18,7 +18,8 @@ Created for AI Tool Radar's own tests. You may reuse them with credit to *AI Too
 | File | What it is |
 | --- | --- |
 | `experiments/gpt-6-comparison/detail-evidence.json` | Transcription of third-party benchmark scores — see section 3 for the underlying data |
-| `experiments/gpt-6-comparison/data/model-summary.csv` | Same, in tabular form |
+| `experiments/gpt-6-comparison/data/model-summary.csv` | November 18, 2026 snapshot of Artificial Analysis benchmark figures and OpenAI API rates |
+| `experiments/gpt-6-comparison/data/model-summary-2026-11-21.csv` | November 21, 2026 article tables with the same sources |
 | `experiments/tesseract-js-receipt-ocr/samples/receipt-ko.png` | Synthetic Korean receipt: invented merchant (바다커피), date, items, and total |
 | `experiments/tesseract-js-receipt-ocr/samples/receipt-ja.png` | Synthetic Japanese receipt: invented merchant (さくらマート), date, items, and total |
 | `experiments/tesseract-js-receipt-ocr/results/ocr-runs.json` | Raw OCR output and run settings |
@@ -30,7 +31,7 @@ The receipts are fictional documents. Any resemblance to a real business's recei
 
 ## 3. Third-party data quoted in the comparison
 
-- **Artificial Analysis** — Intelligence Index v5.0.1 scores, FrontierCode-AA 2.0, AutomationBench-AA, and the estimated time per task. Read on 2026-11-18 from <https://artificialanalysis.ai/>. The numbers are reproduced for reference and comparison; they remain Artificial Analysis's data, and their terms govern reuse beyond this factual quotation.
+- **Artificial Analysis** — Intelligence Index v5.0.1 scores, FrontierCode-AA 2.0, AutomationBench-AA, and the estimated time per task. The original files use the November 18, 2026 snapshot. The November 21 CSV reflects the estimated times and scores in the [published comparison](https://ai.veganmore.net/gpt-6-models-compared-performance-speed-cost/). The figures belong to [Artificial Analysis](https://artificialanalysis.ai/) and its terms govern reuse beyond this factual quotation.
 - **OpenAI** — API prices and model identifiers, from <https://developers.openai.com/api/docs/pricing>. Prices are a dated snapshot, not a standing offer.
 
 Neither Artificial Analysis, OpenAI, Microsoft, nor the maintainers of Tesseract.js or model-viewer are affiliated with this repository, and none of them endorse it.
