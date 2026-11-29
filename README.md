@@ -8,6 +8,7 @@ AI Tool Radar publishes hands-on tests of AI tools. Every article goes with a re
 
 | Folder | What is in it | Article |
 | --- | --- | --- |
+| [`experiments/claude-artifacts-handoff-checker/`](experiments/claude-artifacts-handoff-checker/) | A browser form that checks required shift details and makes a handoff note | [Build and Share a Team-Only Windows App With Claude Artifacts](https://ai.veganmore.net/claude-artifacts-team-windows-handoff-app/) |
 | [`experiments/gpt-6-comparison/`](experiments/gpt-6-comparison/) | Compare six models by benchmark score, estimated minutes per task, and API price. The [November 21, 2026 CSV](experiments/gpt-6-comparison/data/model-summary-2026-11-21.csv) matches the article tables. The folder also includes the November 18 snapshot. | [GPT-6 Models Compared: Performance, Speed, and Cost](https://ai.veganmore.net/gpt-6-models-compared-performance-speed-cost/) |
 | [`experiments/tesseract-js-receipt-ocr/`](experiments/tesseract-js-receipt-ocr/) | Two fictional receipt images, the four OCR runs on them, and a browser demo you can point at your own photos | [Read Korean and Japanese Receipts in Your Browser with Tesseract.js](https://ai.veganmore.net/tesseract-js-korean-japanese-receipt-ocr/) |
 | [`experiments/trellis-2-image-to-3d/`](experiments/trellis-2-image-to-3d/) | The exported GLB from a TRELLIS.2 run, the input photograph, two rendered views, and a viewer page | [TRELLIS.2 Explained: Turn a Product Photo into a 3D Model](https://ai.veganmore.net/trellis-2-product-photo-3d-model/) |
@@ -50,6 +51,7 @@ python3 -m http.server 8000
 
 - Receipt OCR demo: <http://localhost:8000/experiments/tesseract-js-receipt-ocr/>
 - GLB viewer: <http://localhost:8000/experiments/trellis-2-image-to-3d/viewer.html>
+- Handoff checker: <http://localhost:8000/experiments/claude-artifacts-handoff-checker/>
 
 Use a local server rather than opening `index.html` from disk: the OCR demo runs Tesseract in a web worker and loads language data over the network, and browsers block both on `file://` URLs in most configurations.
 

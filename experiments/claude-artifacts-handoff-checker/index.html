@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff Check | AI Tool Radar</title>
+<style>
+:root{color-scheme:light;--ink:#202e2a;--muted:#465852;--border:#cdd8d1;--green:#155e46;--paper:#f5f3ea;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{width:min(1060px,calc(100% - 40px));margin:38px auto 52px}
+header{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+header small{font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.1;letter-spacing:-.045em;margin:4px 0 9px}
+h2{font-size:20px;letter-spacing:-.02em}
+p{color:var(--muted)}
+label{display:block;font-weight:650}
+.controls{min-width:160px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{border:1px solid var(--border);padding:9px 12px;border-radius:7px;color:var(--ink);background:#fbfcf9;width:100%;margin-top:4px}
+textarea{min-height:64px;resize:vertical}
+button{border:1px solid var(--green);background:var(--green);color:white;padding:8px 14px;border-radius:7px;font-weight:650;cursor:pointer}
+button.secondary{background:white;color:var(--green)}
+button:disabled{background:#e6ede8;color:#485c52;border-color:var(--border);cursor:default}
+:focus-visible{outline:3px solid #be671e;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:start}
+.panel{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{margin:10px 0 0}
+[hidden]{display:none!important}
+[aria-invalid=true]{border-color:#a5391e}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#result{min-height:185px;background:#f0f6f1;font-family:ui-monospace,Consolas,monospace;line-height:1.65}
+#status{min-height:1.6em;margin-top:10px;font-weight:650}
+#status[data-state=error]{color:#922a14}
+#status[data-state=success]{color:var(--green)}
+.output p{margin:4px 0 12px}
+@media(max-width:650px){main{width:calc(100% - 26px);margin-top:22px}.grid,.row,header{grid-template-columns:1fr}.panel{padding:16px}header{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>AI Tool Radar browser reference</small><h1>Handoff Check</h1><p>Check the required fields and prepare a note for the next shift.</p></div>
+<label class="controls">Example version
+<select id="version"><option value="1">V1 · Original form</option><option value="2" selected>V2 · Adds check-in</option></select></label>
+</header>
+<div class="grid">
+<section class="panel"><h2>Shift details</h2>
+<form id="form" novalidate autocomplete="off">
+<label class="field">Completed<textarea id="completed" name="completed" rows="2"></textarea></label>
+<label class="field">Blocked<textarea id="blocked" name="blocked" rows="2" placeholder="Enter None if nothing is blocked"></textarea></label>
+<div class="row">
+<label class="field">Next owner<input id="owner" name="owner"></label>
+<label class="field">Next action<input id="action" name="action"></label>
+</div>
+<label class="field" id="check-field">Next check-in<input id="check-in" name="checkIn"></label>
+<div class="actions"><button type="submit">Make handoff note</button><button type="button" class="secondary" id="sample">Load sample</button></div>
+<p id="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="panel output"><h2>Note for team chat</h2><p>Review and copy the note into your existing channel.</p>
+<textarea readonly id="result" aria-label="Generated handoff note" spellcheck="false"></textarea>
+<div class="actions"><button id="copy" type="button" disabled>Copy note</button></div>
+<p id="copy-status" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<script>
+const form = document.querySelector('#form')
+const version = document.querySelector('#version')
+const status = document.querySelector('#status')
+const result = document.querySelector('#result')
+const copy = document.querySelector('#copy')
+const copyStatus = document.querySelector('#copy-status')
+const rows = [
+  {input: document.querySelector('#completed'), label: 'Completed', sample: 'Checked nine loan kits'},
+  {input: document.querySelector('#blocked'), label: 'Blocked', sample: 'One charger is missing from Kit 4'},
+  {input: document.querySelector('#owner'), label: 'Next owner', sample: 'Mina'},
+  {input: document.querySelector('#action'), label: 'Next action', sample: 'Check the returns shelf'},
+  {input: document.querySelector('#check-in'), label: 'Next check-in', sample: '16:00 KST'},
+]
+const fields = () => rows.slice(0, version.value === '2' ? 5 : 4)
+function clearResult() {
+  result.value = ''
+  copy.disabled = true
+  status.textContent = ''
+  delete status.dataset.state
+  copyStatus.textContent = ''
+  rows.forEach(({input}) => input.removeAttribute('aria-invalid'))
+}
+version.addEventListener('change', () => {
+  clearResult()
+  const field = document.querySelector('#check-field')
+  field.hidden = version.value === '1'
+  rows[4].input.disabled = field.hidden
+})
+form.addEventListener('input', clearResult)
+document.querySelector('#sample').addEventListener('click', () => {
+  clearResult()
+  fields().forEach(({input, sample}) => {input.value = sample})
+})
+form.addEventListener('submit', event => {
+  event.preventDefault()
+  clearResult()
+  const active = fields()
+  const missing = active.filter(({input}) => !input.value.trim())
+  if (missing.length) {
+    missing.forEach(({input}) => input.setAttribute('aria-invalid','true'))
+    status.textContent = 'Fill in: ' + missing.map(({label}) => label).join(', ') + '.'
+    status.dataset.state = 'error'
+    missing[0].input.focus()
+    return
+  }
+  result.value = active.map(({input, label}) => label + ': ' + input.value.trim()).join('\n')
+  copy.disabled = false
+  status.textContent = 'All required fields are filled.'
+  status.dataset.state = 'success'
+})
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(result.value)
+    copyStatus.textContent = 'Note copied.'
+  } catch {
+    result.focus()
+    result.select()
+    copyStatus.textContent = 'The note is selected. Use your keyboard shortcut to copy it.'
+  }
+})
+</script>
+</body>
+</html>
